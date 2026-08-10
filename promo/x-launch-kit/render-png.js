@@ -9,7 +9,11 @@ const os = require('os');
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'templates');
 const OUT = path.join(ROOT, 'preview');
-const templates = ['t0-chapter-one', 't1-battle-cry', 't2-champion-board', 't3-dispatch', 't4-model-war', 't5-thesis'];
+const templates = [
+  't0-chapter-one',
+  { name: 't0p-chapter-one-portrait', width: 1080, height: 1350 },
+  't1-battle-cry', 't2-champion-board', 't3-dispatch', 't4-model-war', 't5-thesis',
+];
 
 function findBrowser() {
   // 1. 环境变量显式指定
@@ -44,15 +48,18 @@ function findBrowser() {
 
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ executablePath: exe, args: ['--disable-gpu', '--hide-scrollbars'] });
-  const page = await browser.newPage({ viewport: { width: 1200, height: 675 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ deviceScaleFactor: 2 });
 
   for (const t of templates) {
-    await page.goto('file://' + path.join(SRC, t + '.html'), { waitUntil: 'load', timeout: 30000 });
+    const name = typeof t === 'string' ? t : t.name;
+    const w = t.width || 1200, h = t.height || 675;
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('file://' + path.join(SRC, name + '.html'), { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
-    await page.screenshot({ path: path.join(OUT, t + '.png') });
-    console.log('✓', t + '.png');
+    await page.screenshot({ path: path.join(OUT, name + '.png') });
+    console.log('✓', name + '.png');
   }
   await browser.close();
-  console.log('完成：preview/ 已更新 5 张 PNG');
+  console.log('完成：preview/ 已更新 ' + templates.length + ' 张 PNG');
 })().catch((e) => { console.error(e); process.exit(1); });
