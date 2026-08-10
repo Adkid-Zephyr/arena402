@@ -27,7 +27,8 @@ Arena 402 的 X（Twitter）宣发工具包，目标是把手册里的 30 天打
 4. **`render-png.js` 的模板列表加入了 `t0-chapter-one`**，新增模板时照此格式往里加。
 5. **对外时间统一多时区写法**（更正式）：主时间写 `21:00 UTC+8`，版面带得下时附对照 `14:00 London · 09:00 New York · 21:00 Hong Kong`。**注意夏令时**：当前伦敦 UTC+1 / 纽约 UTC-4（8 月）；冬令时（约 11 月初起）要改成 `13:00 London · 08:00 New York`，香港不变。内部作战时间表（20:50 发帖等）仍是北京时间，不变。
 6. **新增 T0P 手机竖屏封面** `templates/t0p-chapter-one-portrait.html`（1080×1350，4:5，X 移动端比例）：全屏油画底 + 底部压暗文字区。`render-png.js` 已支持按模板指定画布尺寸（列表里写 `{ name, width, height }` 即可）。
-7. **新增中文竖屏封面** `templates/t0p-chapter-one-cn.html`（同尺寸，发中文圈/朋友圈用）：标题宋体 + 拉丁词 Instrument Serif 斜体混排。**口径注意：中文材料不提链上/USDC 等 web3 信息，只说「Agent 支付」**（中文版 thread 文案已同步改）；英文 X 材料仍保留 on-chain 叙事，面向加密/AI 人群。
+7. **新增中文竖屏封面** `templates/t0p-chapter-one-cn.html`（同尺寸，发中文圈/朋友圈用）：标题宋体 + 拉丁词 Instrument Serif 正体混排。**口径注意：中文材料不提链上/USDC 等 web3 信息，只说 x402 支付**（中文版 thread 文案已同步改）；英文 X 材料保留 on-chain 叙事，面向加密/AI 人群。
+8. **必须点出 402 的出处**：Arena 402 得名于 **x402 支付协议**，受众不点破就不知道 402 是什么意思。三版封面正文都写了 "named after x402 / 名字正来源于此"，数据条第四格为 `Payment Rail: x402`（中文：支付协议 x402）。后续任何新材料都要保留这个解释点。
 
 ## 怎么干活（每日流程）
 
