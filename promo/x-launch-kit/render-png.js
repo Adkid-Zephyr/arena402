@@ -12,6 +12,7 @@ const OUT = path.join(ROOT, 'preview');
 const templates = [
   't0-chapter-one',
   { name: 't0p-chapter-one-portrait', width: 1080, height: 1350 },
+  { name: 't0p-chapter-one-cn', width: 1080, height: 1350 },
   't1-battle-cry', 't2-champion-board', 't3-dispatch', 't4-model-war', 't5-thesis',
 ];
 
