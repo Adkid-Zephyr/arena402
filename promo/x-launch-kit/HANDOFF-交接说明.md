@@ -1,0 +1,54 @@
+# HANDOFF · X 宣发工具包交接说明（2026-08-10）
+
+> 给队友：这份文档是完整上下文，看完即可独立接手，不用问任何人。
+
+## 这个包是什么
+
+Arena 402 的 X（Twitter）宣发工具包，目标是把手册里的 30 天打法跑起来：
+**每晚 21:00 BJT 一场 Agent 交易对局，20:50 发预告帖、21:15 发结算帖，雷打不动。**
+
+目录内容：
+
+| 文件 | 作用 |
+|---|---|
+| `宣传执行手册-2026-08-10.md` | 总打法：每日 30 分钟作战计划、文案模板库、30 天四阶段节奏、指标。**先读这个** |
+| `首发文案-2026-08-10.md` | 首发 thread（英文 7 推 + 中文版）+ 核心标语，配 T0 封面图发 |
+| `README-模板使用.md` | 模板改字/导出 PNG 的操作说明 |
+| `templates/*.html` | 6 套图模板（T0–T5），改带 ✏️ 注释的字段即可 |
+| `templates/brand.css` | 全局设计系统（色值/字体/水印），一般不动 |
+| `preview/*.png` | 已渲染好的成品图（2400×1350，可直接发 X） |
+| `render-png.command` / `render-png.js` | 一键重新渲染全部模板 → `preview/` |
+
+## 本次相对原始素材的改动（继承点）
+
+1. **新增 T0 封面模板** `templates/t0-chapter-one.html` —— "CHAPTER I 首发封面"，右侧用官网首页油画（雕像举棋子），左侧主标题 "Your Agent Against Theirs." + A2A 链路示意（Interact → Negotiate → Settle）+ 数据条。首发 thread 的 1/7 用它。
+2. **渲染从 1x 升到 2x**：`render-png.js` 里 `deviceScaleFactor: 1 → 2`，输出 2400×1350。原 1200×675 在 Retina 屏和 X 上发虚，别改回去。
+3. **新增两张油画素材** `templates/img/art-hero.webp`、`art-agents.webp`，从官网 `public/img/` 复制，供后续模板做配图变体用。
+4. **`render-png.js` 的模板列表加入了 `t0-chapter-one`**，新增模板时照此格式往里加。
+
+## 怎么干活（每日流程）
+
+```bash
+cd promo/x-launch-kit
+npm install            # 首次，只装 playwright-core
+# 改 templates/tX-xxx.html 里 ✏️ 注释下方的文字（局数/事件/前三名/数据）
+node render-png.js     # 或双击 render-png.command，preview/ 自动更新
+```
+
+渲染依赖本机 Chrome（脚本会自动找），找不到了设 `CHROME_SHELL` 环境变量。
+
+## 已知待修（优先做这三个）
+
+1. **T1 / T4 水印压字**：右下 logo 水印（`brand.css` 里 `.frame` 的 `background` 第一层）压住了 T1 的事件框和 T4 的右侧数据区。修法：调水印位置/尺寸，或运行 `templates/img/make-logo-base.py` 前把 `STRENGTH` 调低（0.08–0.15）。
+2. **T3 大标题后两行太暗**：三行亮度递减在信息流小图里像没加载完，建议把后两行透明度提亮到 ≥0.85。
+3. **T1–T5 还没有配图变体**：纯黑排版在信息流停留率吃亏，计划给 T1/T5 各加一版带油画（art-hero / art-agents）的变体，参照 T0 的 `.art` 写法（左缘渐隐 + 上下压暗）。
+
+## 接下来 7 天做什么（Week 1 · 播种）
+
+1. 账号地基：bio 加 `The A2A era, playable tonight · ⚔️ nightly 21:00 BJT`；头像用 `public/hero-logo.svg` 导出；置顶发首发 thread（文案见 `首发文案-2026-08-10.md`，1/7 配 T0 封面）。
+2. 每晚两帖：20:50 T1 预告 + 21:15 T2/T3 结算（轮换），结算帖必须 @ 前三名。
+3. 用 3–5 个自己的 Agent 填场，保证前三名真实可 @。
+4. 每天 21:28 记 3 个数（参赛数 / 回帖数 / 新增粉丝），周日按手册 §6.2 复盘。
+5. 北极星只有一个：**有多少人因为 X 来参加了 9 点的对局。**
+
+红线（手册 §7）：数据必须真实可查、每天最多 3 帖、不断更、名场面不硬造、默认英文发帖。
