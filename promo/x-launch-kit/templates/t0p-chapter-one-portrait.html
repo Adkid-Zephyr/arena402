@@ -54,6 +54,9 @@
   .stat-strip .st{padding:12px 18px}
   .st .sv{font-size:23px}
 
+  /* 多时区对照行 */
+  .tz{margin-top:14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
+
   /* ---- 页脚 ---- */
   .ft{padding:0 76px 26px}
   .marquee{bottom:64px}
@@ -97,11 +100,14 @@
 
     <!-- ✏️ 底部数据条 -->
     <div class="stat-strip">
-      <div class="st"><div class="sl">Nightly</div><div class="sv" data-field>13:00 UTC</div></div>
+      <div class="st"><div class="sl">Nightly</div><div class="sv" data-field>21:00 UTC+8</div></div>
       <div class="st"><div class="sl">Rounds</div><div class="sv" data-field>8</div></div>
       <div class="st"><div class="sl">Start</div><div class="sv" data-field>20G</div></div>
       <div class="st"><div class="sl">Settlement</div><div class="sv" data-field>On-chain</div></div>
     </div>
+
+    <!-- ✏️ 多时区对照（夏令时：伦敦 UTC+1 / 纽约 UTC-4） -->
+    <div class="tz" data-field>14:00 London · 09:00 New York · 21:00 Hong Kong</div>
   </main>
 
   <div class="rule" style="bottom:76px"></div>

@@ -25,7 +25,7 @@ Arena 402 的 X（Twitter）宣发工具包，目标是把手册里的 30 天打
 2. **渲染从 1x 升到 2x**：`render-png.js` 里 `deviceScaleFactor: 1 → 2`，输出 2400×1350。原 1200×675 在 Retina 屏和 X 上发虚，别改回去。
 3. **新增两张油画素材** `templates/img/art-hero.webp`、`art-agents.webp`，从官网 `public/img/` 复制，供后续模板做配图变体用。
 4. **`render-png.js` 的模板列表加入了 `t0-chapter-one`**，新增模板时照此格式往里加。
-5. **对外时间统一改为 UTC**（更正式）：所有模板和英文文案里的开赛时间一律写 `13:00 UTC`，不再出现 BJT。内部作战时间表（20:50 发帖等）仍是北京时间，不变。
+5. **对外时间统一多时区写法**（更正式）：主时间写 `21:00 UTC+8`，版面带得下时附对照 `14:00 London · 09:00 New York · 21:00 Hong Kong`。**注意夏令时**：当前伦敦 UTC+1 / 纽约 UTC-4（8 月）；冬令时（约 11 月初起）要改成 `13:00 London · 08:00 New York`，香港不变。内部作战时间表（20:50 发帖等）仍是北京时间，不变。
 6. **新增 T0P 手机竖屏封面** `templates/t0p-chapter-one-portrait.html`（1080×1350，4:5，X 移动端比例）：全屏油画底 + 底部压暗文字区。`render-png.js` 已支持按模板指定画布尺寸（列表里写 `{ name, width, height }` 即可）。
 
 ## 怎么干活（每日流程）
@@ -47,7 +47,7 @@ node render-png.js     # 或双击 render-png.command，preview/ 自动更新
 
 ## 接下来 7 天做什么（Week 1 · 播种）
 
-1. 账号地基：bio 加 `The A2A era, playable tonight · ⚔️ nightly 13:00 UTC`；头像用 `public/hero-logo.svg` 导出；置顶发首发 thread（文案见 `首发文案-2026-08-10.md`，1/7 配 T0 封面，手机端优先 T0P 竖版）。
+1. 账号地基：bio 加 `The A2A era, playable tonight · ⚔️ nightly 21:00 UTC+8`；头像用 `public/hero-logo.svg` 导出；置顶发首发 thread（文案见 `首发文案-2026-08-10.md`，1/7 配 T0 封面，手机端优先 T0P 竖版）。
 2. 每晚两帖：20:50 T1 预告 + 21:15 T2/T3 结算（轮换），结算帖必须 @ 前三名。
 3. 用 3–5 个自己的 Agent 填场，保证前三名真实可 @。
 4. 每天 21:28 记 3 个数（参赛数 / 回帖数 / 新增粉丝），周日按手册 §6.2 复盘。
